@@ -412,4 +412,7 @@ Follow in order:
 2. Identify the content type: research, analytical, or computational.
 3. Write `theme.css` verbatim from Section 6 and build `index.html` using Section 7's `ms-*` patterns.
 4. Select only sections with real content; never fabricate findings, metrics, citations, dates, or collaborators. Mark unknowns as `placeholder:` or omit them.
-5. Verify before finishing: one `h1`; no empty sections; every figure has a caption and `alt`/`aria-label`; all links resolve; AA contrast and focus intact; no horizontal page scroll at `360px` width; limitations stated honestly; nothing decorative remains.
+5. Link the published GitHub Pages site (`https://<owner>.github.io/<repo>/`):
+   - Add a clear link to the live project page in the repository's `README.md`.
+   - Set the GitHub repository's **About → Website / Homepage** URL (and/or repo description) to the live Pages link (e.g., via `gh repo edit --homepage "<pages-url>"` if `gh` CLI is available, or remind the user to add it in the GitHub repo's About settings).
+6. Verify before finishing: one `h1`; no empty sections; every figure has a caption and `alt`/`aria-label`; all links resolve; AA contrast and focus intact; no horizontal page scroll at `360px` width; limitations stated honestly; nothing decorative remains.
