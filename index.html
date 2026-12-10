@@ -5,78 +5,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FearFlow: alarm contagion in a zebrafish shoal</title>
 <meta name="description" content="Agent-based simulation of how alarm-related responses may spread through a shoaling group.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
-<a class="rj-skip" href="#main">Skip to content</a>
+<a class="ms-skip" href="#main">Skip to content</a>
 
-<nav class="rj-nav" aria-label="Site">
-  <div class="rj-container">
-    <a class="rj-nav-id" href="#top">FearFlow</a>
-    <ul class="rj-nav-links">
+<nav class="ms-nav" aria-label="Site">
+  <div class="ms-container">
+    <a class="ms-nav-id" href="#top">FearFlow</a>
+    <ul class="ms-nav-links">
       <li><a href="#top" aria-current="page">Overview</a></li>
       <li><a href="#methodology">Methodology</a></li>
+      <li><a href="#results">Results</a></li>
       <li><a href="#implementation">Implementation</a></li>
       <li><a href="https://github.com/tshrayansh/FearFlow">Repository</a></li>
     </ul>
   </div>
 </nav>
 
-<div class="rj-container rj-page has-toc" id="top">
-  <aside class="rj-toc-wrap">
-    <nav class="rj-toc" aria-label="On this page">
-      <p class="rj-toc-title">on this page</p>
-      <ol>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#question">Research question</a></li>
-        <li><a href="#methodology">Methodology</a></li>
-        <li><a href="#results">Results</a></li>
-        <li><a href="#implementation">Implementation</a></li>
-        <li><a href="#limitations">Limitations</a></li>
-        <li><a href="#future-work">Future work</a></li>
-      </ol>
-    </nav>
-  </aside>
-
-  <main class="rj-main" id="main">
-    <header class="rj-header">
-      <p class="rj-kind">computational model · agent-based simulation</p>
+<div class="ms-container ms-page" id="top">
+  <main class="ms-main" id="main">
+    <header class="ms-header">
+      <p class="ms-kind">computational model · agent-based simulation</p>
       <h1>FearFlow: how alarm responses may spread through a zebrafish shoal</h1>
-      <p class="rj-lede">A 2D agent-based model of a shoaling group in which alarm-related information spreads through chemical and visual/social cues.</p>
-      <dl class="rj-meta">
+      <p class="ms-lede">A two-dimensional agent-based model in which alarm-related information spreads through a shoaling group by chemical and by visual or social cues.</p>
+      <dl class="ms-meta">
         <div><dt>author</dt><dd>Shrayansh Tiwari</dd></div>
         <div><dt>status</dt><dd>Public repository, in development</dd></div>
         <div><dt>language</dt><dd>Python</dd></div>
-        <div><dt>model type</dt><dd>Couzin-style social interaction rules</dd></div>
+        <div><dt>model type</dt><dd>Couzin-style interaction rules</dd></div>
       </dl>
-      <ul class="rj-tags" aria-label="Technologies">
-        <li class="rj-tag">python</li><li class="rj-tag">agent-based modelling</li><li class="rj-tag">collective behaviour</li><li class="rj-tag">zebrafish</li>
+      <ul class="ms-tags" aria-label="Technologies">
+        <li class="ms-tag">python</li><li class="ms-tag">agent-based modelling</li><li class="ms-tag">collective behaviour</li><li class="ms-tag">zebrafish</li>
       </ul>
-      <ul class="rj-links">
+      <ul class="ms-links">
         <li><a href="https://github.com/tshrayansh/FearFlow">GitHub repository</a></li>
       </ul>
+      <nav class="ms-toc" aria-label="Contents">
+        <p class="ms-toc-title">contents</p>
+        <ol>
+          <li><a href="#overview">1. Overview</a></li>
+          <li><a href="#question">2. Research question</a></li>
+          <li><a href="#methodology">3. Methodology</a></li>
+          <li><a href="#data">4. Data and inputs</a></li>
+          <li><a href="#results">5. Results and findings</a></li>
+          <li><a href="#implementation">6. Technical information</a></li>
+          <li><a href="#limitations">7. Limitations</a></li>
+          <li><a href="#references">8. References</a></li>
+        </ol>
+      </nav>
     </header>
 
-    <section class="rj-section" id="overview">
-      <h2>Overview</h2>
-      <p>Zebrafish shoals respond to threat as a group. FearFlow asks how an alarm that starts with one individual can reach the rest, and how the route it takes depends on the cue involved.</p>
-      <p>The simulation places agents in a 2D arena and lets them follow social interaction rules. Alarm-related responses are then introduced under different cue conditions, so the spread through the group can be compared.</p>
+    <section class="ms-section" id="overview">
+      <h2>1 Overview</h2>
+      <p>Zebrafish shoals respond to threat as a group. FearFlow asks how an alarm that begins with one individual can reach the rest of the shoal, and how the route it takes depends on the cue involved.</p>
+      <p>The simulation places agents in a two-dimensional arena where they follow social interaction rules. Alarm-related responses are then introduced under different cue conditions, so the spread through the group can be compared across scenarios.</p>
     </section>
 
-    <section class="rj-section" id="question">
-      <h2>Research question</h2>
-      <p>How do group spacing, movement, and polarisation change when alarm information spreads by chemical cues compared with visual or social cues?</p>
+    <section class="ms-section" id="question">
+      <h2>2 Research question</h2>
+      <p>How do group spacing, movement and polarisation change when alarm information spreads through chemical cues compared with visual or social cues?</p>
     </section>
 
-    <section class="rj-section" id="methodology">
-      <h2>Methodology</h2>
-      <p>Each agent updates its heading from neighbours inside zones of repulsion, alignment and attraction, following the Couzin family of models. An alarmed agent changes its own behaviour and passes the alarm on through one of the cue scenarios.</p>
+    <section class="ms-section" id="methodology">
+      <h2>3 Methodology</h2>
+      <p>Each agent updates its heading from neighbours inside zones of repulsion, alignment and attraction, following the family of models introduced by Couzin and colleagues<sup class="ms-cite"><a href="#ref-1">[1]</a></sup>. An alarmed agent changes its own behaviour and passes the alarm on through one of two cue scenarios.</p>
+      <p>In the chemical scenario, alarm substance released by an alarmed agent persists in the environment and alarms agents that encounter it<sup class="ms-cite"><a href="#ref-2">[2]</a></sup>. In the visual or social scenario, an agent becomes alarmed after observing the altered movement of neighbours. Each scenario is run repeatedly from random starting positions and compared on the same outcome measures.</p>
+    </section>
+
+    <section class="ms-section" id="data">
+      <h2>4 Data and inputs</h2>
+      <p>The model takes no empirical dataset. Inputs are simulation parameters: group size, zone radii, speed, turning rate, cue persistence and alarm response strength. Outputs are time series of agent positions, headings and alarm states, from which spacing, polarisation and the fraction of alarmed agents are computed.</p>
+    </section>
+
+    <section class="ms-section" id="results">
+      <h2>5 Results and findings</h2>
+      <p>Model outputs go here once final runs are selected.</p>
+      <figure class="ms-figure ms-wide">
+        <div class="ms-figure-body"><div class="ms-placeholder" role="img" aria-label="Placeholder for simulation output">placeholder: replace with a simulation frame or a measured plot from the repository</div></div>
+        <figcaption><b>Figure 1.</b> Reserved for a real simulation output. State the parameters used and the number of runs.</figcaption>
+      </figure>
       <h3>Cue scenarios</h3>
-      <div class="rj-table-wrap">
-        <table class="rj-table">
+      <div class="ms-table-wrap">
+        <table class="ms-table">
           <caption>Table 1. Scenarios explored in the model. Parameter values are in the repository.</caption>
           <thead><tr><th>Scenario</th><th>Alarm transmitted by</th><th>Compared on</th></tr></thead>
           <tbody>
@@ -87,20 +98,11 @@
       </div>
     </section>
 
-    <section class="rj-section" id="results">
-      <h2>Results</h2>
-      <p>Model outputs go here once final runs are selected.</p>
-      <figure class="rj-figure rj-wide">
-        <div class="rj-figure-body"><div class="rj-placeholder" role="img" aria-label="Placeholder for simulation output">placeholder: replace with a simulation frame or a measured plot from the repository</div></div>
-        <figcaption><b>Figure 1.</b> Reserved for a real simulation output. State the parameters used and the number of runs.</figcaption>
-      </figure>
-    </section>
-
-    <section class="rj-section" id="implementation">
-      <h2>Technical implementation</h2>
-      <p>The simulation is written in Python. Agents hold a position, heading and alarm state, and are updated each time step.</p>
-      <p class="rj-code-title">pseudocode</p>
-<pre class="rj-code"><code>for each time step:
+    <section class="ms-section" id="implementation">
+      <h2>6 Technical information</h2>
+      <p>The model is written in Python. Agents hold a position, heading and alarm state, and every agent is updated once per time step.</p>
+      <p class="ms-code-title">pseudocode</p>
+<pre class="ms-code"><code>for each time step:
     for each agent:
         neighbours = agents within interaction zones
         heading = combine(repulsion, alignment, attraction)
@@ -108,23 +110,26 @@
     update positions and alarm states</code></pre>
     </section>
 
-    <section class="rj-section" id="limitations">
-      <h2>Limitations</h2>
-      <div class="rj-callout is-caution">
-        <p class="rj-callout-title">Conceptual model</p>
-        <p>FearFlow has not been validated against experimental zebrafish data. Its outputs show what the model rules produce, not what real shoals do.</p>
+    <section class="ms-section" id="limitations">
+      <h2>7 Limitations</h2>
+      <div class="ms-callout is-caution">
+        <p class="ms-callout-title">Conceptual model</p>
+        <p>FearFlow is a conceptual model and has not been validated against experimental zebrafish data. Its outputs show what the model rules produce, not what real shoals do. Results depend on parameter choices that have not yet been tied to measurements.</p>
       </div>
     </section>
 
-    <section class="rj-section" id="future-work">
-      <h2>Future work</h2>
-      <p>Compare model behaviour with tracked zebrafish shoal data, and test how sensitive the results are to the interaction parameters.</p>
+    <section class="ms-section" id="references">
+      <h2>8 References</h2>
+      <ol class="ms-refs">
+        <li id="ref-1">Couzin ID, Krause J, James R, Ruxton GD, Franks NR (2002). Collective memory and spatial sorting in animal groups. <i>Journal of Theoretical Biology</i> 218(1):1–11. doi:10.1006/jtbi.2002.3065 <span class="ms-unverified">unverified</span></li>
+        <li id="ref-2">Speedie N, Gerlai R (2008). Alarm substance induces behavioral responses in zebrafish (<i>Danio rerio</i>). <i>Behavioural Brain Research</i> 188(1):168–177. doi:10.1016/j.bbr.2007.10.031 <span class="ms-unverified">unverified</span></li>
+      </ol>
     </section>
   </main>
 </div>
 
-<footer class="rj-footer">
-  <div class="rj-container">
+<footer class="ms-footer">
+  <div class="ms-container">
     <p>Shrayansh Tiwari · IISER Thiruvananthapuram</p>
     <p><a href="https://github.com/tshrayansh/FearFlow">Source on GitHub</a></p>
   </div>
