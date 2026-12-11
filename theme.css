@@ -97,9 +97,9 @@ section>*:not(h2){max-width:none;min-width:0}
 .fig img,.fig svg,.fig canvas{display:block;width:100%;height:auto}
 .fig figcaption{margin-top:.75rem;font-size:.86rem;line-height:1.5;color:var(--mute);max-width:none}
 .fig figcaption b{color:var(--fg);font-weight:700}
-.fb{display:grid;grid-template-columns:1fr;gap:2rem;margin:1.5rem 0}
-.fb .fig{margin:0}
-@media(min-width:900px){.fb{grid-template-columns:1fr 1fr}}
+.fb{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem;margin:1.5rem 0}
+.fb .fig{margin:0;display:flex;flex-direction:column;justify-content:space-between}
+@media(min-width:900px){.fb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .placeholder{
   border:1px solid var(--rule);padding:2rem 1rem;text-align:left;
   font-size:.86rem;color:var(--mute);background:var(--bg);
