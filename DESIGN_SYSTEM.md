@@ -1,260 +1,258 @@
-# DESIGN_SYSTEM.md — Minimal Swiss (v2.0)
+# DESIGN_SYSTEM.md — Swiss Scientific (Design 03)
 
-Standalone design contract for every GitHub repository website by Shrayansh Tiwari, based on **Design 03: Minimal Swiss**. Read it completely before building. Reference implementation files in this folder: `theme.css` (all tokens and components), `tokens.json` (same tokens), `index.html` (worked example, a computational project).
+Standalone design contract for every scientific, analytical and computational GitHub repository website by Shrayansh Tiwari. Read all of it before building. It describes the design as implemented in `design-03-colour.html` (the reference page); where this file and that page disagree, fix the page.
 
-Principle: **Strict grid. Flush-left ragged type. Heavy top rules.**
+Principle: **One design language. Different research. Consistent clarity.**
 
 ---
 
-## A. Design Identity
+## 1. Identity
 
-**Name:** Minimal Swiss. International Typographic Style applied to scientific and technical documentation.
+**Name:** Swiss Scientific. A strict-grid, typography-led light theme: flush-left ragged text, hanging section titles, hairline and heavy rules, almost no colour in the interface, and colour reserved for data.
 
-**Impression:** crisp, structural, high-contrast, unadorned. Structure comes from a strict two-column grid, heavy black top rules, and Swiss red accents—not boxes, cards, or decoration.
-
-**Communicates:** analytical precision, structural clarity, technical competence, honesty about data and limitations.
+**Communicates:** precision, credibility, restraint. It should look like a carefully set scientific publication, not a website template.
 
 **Principles**
-1. Strict grid: on desktop (≥960px), section headings (`h2`) hang in a `15rem` left column while body prose, tables, code, and figures occupy the right column.
-2. Flush-left, ragged-right typography throughout. Never justify text or centre headings.
-3. Heavy top rules (`2px solid var(--color-border-strong)`) separate major sections, table headers, code blocks, figures, and the footer.
-4. Sharp geometry: `0px` border radius everywhere. No shadows, gradients, or blurs.
-5. Honest content. Real data only; placeholders are labelled; limitations are stated.
+1. Typography and alignment do the work. No decoration.
+2. Structure comes from rules and a left title column, not boxes or cards.
+3. Interface is black, white and grey. Colour appears in the accent (small) and in data (meaningful).
+4. Charts are first-class content, styled as carefully as text.
+5. Real content only. Illustrative content is labelled as such.
 
-**Must avoid:** rounded corners, shadows, gradients, glassmorphism, glows, blur, floating shapes, decorative icons or illustrations, decorative charts, card grids, SaaS landing layouts, filler sections, scroll or entrance animations, all-caps labels, eyebrow labels above headings, skill bars, fake metrics.
+**Light theme only.** Never use dark backgrounds, dark sections or a dark mode.
 
----
-
-## B. Color System
-
-Semantic tokens only. Never hard-code hex values in components.
-
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--color-bg` | `#FFFFFF` | `#0D0D0D` | Page background |
-| `--color-surface` | `#FFFFFF` | `#161616` | Figure/chart panels |
-| `--color-surface-sunken` | `#F4F4F4` | `#1C1C1C` | Code blocks, inline code, notes |
-| `--color-text` | `#000000` | `#FFFFFF` | Body and headings |
-| `--color-text-muted` | `#525252` | `#A3A3A3` | Lede, captions, metadata labels |
-| `--color-text-faint` | `#737373` | `#737373` | Non-essential only (not for body text) |
-| `--color-border` | `#D4D4D4` | `#2E2E2E` | Table rows, subtle dividers |
-| `--color-border-strong` | `#000000` | `#FFFFFF` | Heavy top rules, nav/footer rules, tag outlines |
-| `--color-accent` | `#C8102E` | `#FF4D6A` | Swiss red: links, active nav, kind line, callout bar |
-| `--color-accent-hover` | `#9E0B22` | `#FF7A90` | Link hover |
-| `--color-accent-soft` | `#FBEAEC` | `#2B1217` | Key-finding callout background |
-| `--color-success` | `#166534` | `#4ADE80` | Validated/passed states |
-| `--color-warning` | `#854D0E` | `#FBBF24` | Caution callouts, unverified marks |
-| `--color-error` | `#C8102E` | `#FF4D6A` | Errors, failed states |
-
-**Data colors** (colour-blind-aware, use in order): `--data-1` `#C8102E`, `--data-2` `#000000`, `--data-3` `#005A9C`, `--data-4` `#B45309`, `--data-5` `#525252` (dark equivalents in `theme.css`).
-
-**Rules**
-- Body text contrast ≥ 4.5:1 (light `text` on `bg` = 21.00:1, `text-muted` = 7.81:1, `accent` = 5.88:1; dark `text` on `bg` = 19.44:1, `text-muted` = 7.70:1, `accent` = 6.04:1).
-- One accent (Swiss red `#C8102E`). A project may add **one** restrained secondary hue only if it identifies the project, and only in its figures, never in chrome.
-- Dark theme follows `prefers-color-scheme`; `data-theme="light|dark"` on `<html>` overrides. Light (`#FFFFFF`) is the primary design.
-- Never convey meaning by color alone; pair with labels, markers or line styles.
+**Never use:** gradients, shadows, blur, glassmorphism, glows, rounded cards, pills, badges, decorative icons or illustrations, hero banners, giant type, entrance or scroll animation, stat counters, three-column card grids, emoji, all-caps labels, red as an accent.
 
 ---
 
-## C. Typography System
+## 2. Colour
 
-**Families:** Helvetica Neue / Arial (`"Helvetica Neue", Helvetica, Arial, system-ui, sans-serif`) for text; system monospace (`ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace`) for technical metadata, labels, identifiers, code. Zero external font requests required.
+### 2.1 Interface tokens (fixed)
 
-| Role | Size | Weight | Line height | Letter spacing |
-|---|---|---|---|---|
-| h1 | `clamp(2rem, 1.5rem + 2.2vw, 2.75rem)` | 700 | 1.1 | −0.025em |
-| h2 (hanging) | 1.25rem | 700 | 1.25 | −0.01em |
-| h3 | 1.125rem | 700 | 1.35 | 0 |
-| Lede | 1.125rem | 400 | 1.55 | 0 |
-| Body | 1rem (16px) | 400 | 1.6 | 0 |
-| Small / captions / tables | 0.8125rem | 400 | 1.5 | 0 |
-| Mono label | 0.75–0.8125rem | 400 | 1.4 | 0 |
+| Token | Hex | Use |
+|---|---|---|
+| `--bg` | `#FFFFFF` | Page background |
+| `--fg` | `#000000` | Text, headings, heavy rules, chart axes |
+| `--mute` | `#555555` | Lede, captions, labels, chart tick text (contrast 7.5:1 on white) |
+| `--rule` | `#CFCFCF` | Hairlines, table rows, gridlines, figure borders |
+| `--tint` | `#F5F5F5` | Code block background only |
+| `--acc` | `#332288` | Accent (default indigo): links, section numbers, focus ring |
+| `--ok` | `#117733` | Success / validated |
+| `--warn` | `#8A5A00` | Caution, "unverified" marks |
+| `--err` | `#A32B2B` | Errors only; never an accent |
+
+### 2.2 Accent (configurable, one per project)
+
+Default **indigo `#332288`** (contrast ≈ 12:1 on white). It matches the first colour of the default chart palette. Permitted alternatives: petrol `#0B5563`, forest `#1F5A3C`, umber `#7A4B1E`. One accent per site. Use the accent only for: links, section numbers, focus outlines, and the active state of navigation. Never for large fills, backgrounds, buttons or headings.
+
+### 2.3 Categorical data palettes (choose one per site; never mix)
+
+Colour-blind-safe schemes from Paul Tol and from Okabe and Ito. Apply colours **in order**. Maximum 3–4 series per chart; if more are needed, facet the chart.
+
+| Palette | Colours in order | Use |
+|---|---|---|
+| **Tol muted (default)** | `#332288` `#CC6677` `#117733` `#88CCEE` `#DDCC77` `#AA4499` `#44AA99` `#882255` `#999933` | General categories; best on white |
+| **Tol bright** | `#4477AA` `#EE6677` `#228833` `#CCBB44` `#66CCEE` `#AA3377` `#BBBBBB` | Thin lines needing more contrast |
+| **Okabe–Ito** | `#0072B2` `#D55E00` `#009E73` `#E69F00` `#56B4E9` `#CC79A7` `#F0E442` | Journal-conventional alternative |
+
+Series CSS variables used by the reference page: `--s1`, `--s2`, `--s3` = first three colours of the chosen palette (default `#332288`, `#CC6677`, `#117733`). Neutral/"other"/control series: `#BBBBBB` or `--mute`. Do not use yellows (`#F0E442`, `#CCBB44`, `#DDCC77`) for lines or text on white; use them only for filled areas.
+
+*Verification note:* the schemes were confirmed by search; only `#4477AA` was visible in the retrieved sources. Check the remaining hex values against Paul Tol's technical note (SRON/EPS/TN/09-002) before publishing.
+
+### 2.4 Sequential and diverging data
+
+- **Sequential (heatmaps, density, magnitude): viridis.** Five stops: `#440154` `#3B528B` `#21908C` `#5DC863` `#FDE725`, interpolated linearly. Low = dark purple, high = yellow.
+- **Diverging (change from a reference, correlations): Tol BuRd** (blue ↔ red through a pale centre) or ColorBrewer RdBu-like scales, centred on a meaningful zero. Never use a rainbow or jet scale.
+- Print the value in each heatmap cell when there are ≤ 25 cells. Cell text: white if the cell luminance < 140, otherwise black.
+
+### 2.5 Rules
+- Never use colour alone to carry meaning. Pair with line style, marker shape, direct label or printed values.
+- Text contrast ≥ 4.5:1; graphical elements ≥ 3:1.
+- Do not use red/green as the only contrast between two series.
+- Each colour keeps the same meaning across all figures on a site (e.g. "Chemical cue" is always `--s1`).
+
+---
+
+## 3. Typography
+
+**Families**
+- Text and headings: `"Helvetica Neue", Helvetica, Arial, sans-serif` (system fonts, no web-font download).
+- Code and technical identifiers: `"IBM Plex Mono", ui-monospace, Menlo, monospace`. Loading IBM Plex Mono (400) is optional; the fallback is acceptable.
+- No serif in this theme.
+
+| Role | Size | Weight | Line height | Tracking | Colour |
+|---|---|---|---|---|---|
+| h1 | 2.1rem (1.75rem on mobile) | 700 | 1.15 | −0.025em | `--fg` |
+| Lede | 1.12rem | 400 | 1.55 | 0 | `--mute` |
+| h2 (section title) | 0.95rem | 700 | 1.3 | 0 | `--fg` |
+| Body | 1rem | 400 | 1.55 | 0 | `--fg` |
+| Kind line (above h1) | 0.82rem | 400 | 1.4 | 0 | `--mute` |
+| Metadata label (dt) | 0.78rem | 700 | 1.4 | 0 | `--fg` |
+| Metadata value (dd) | 0.92rem | 400 | 1.4 | 0 | `--fg` |
+| Captions, notes | 0.86rem | 400 | 1.5 | 0 | `--mute` |
+| Table text | 0.9rem | 400 | 1.45 | 0 | `--fg` |
+| Chart text | 12px | 400 (labels 700) | — | 0 | `--mute` |
+| Code | 0.8rem | 400 | 1.55 | 0 | `--fg` |
 
 Rules
-- Flush-left, ragged-right type. Prose measure ≤ 42rem (about 70 characters). Headings are sentence case, never all caps.
-- Only three heading levels. No heading skips.
-- Mono is for: metadata labels, tags, project-kind line, code, filenames, identifiers, version numbers, table figures that need alignment. Do not use mono for headings or paragraphs.
-- Numbers in tables and metrics use `font-variant-numeric: tabular-nums`.
-- Scientific notation: use real typography, not ASCII. `1.2 × 10<sup>−3</sup>`, `H<sub>2</sub>O`, `p < 0.05`, `n = 24`, `μm`, `±`. Italicise statistical symbols and species names (*p*, *t*, *Danio rerio*). Put a thin space between number and unit (`5&#8239;mm`). Use `<math>`/MathML or KaTeX for equations; left-align display equations within the prose column and number them if referenced.
-- Inline code uses `<code>` on `--color-surface-sunken`.
+- Text is **flush left, ragged right**. Never justify. Never centre body text.
+- Prose measure ≤ 40rem. Headings are sentence case.
+- Only h1 and h2 are used in the baseline; add an h3 at 1rem/700 only when needed.
+- Section titles are small and bold (0.95rem) on purpose; hierarchy comes from position and rules, not size.
+- Table figures use `font-variant-numeric: tabular-nums`; numeric columns right-aligned.
+- Scientific notation: use real typography: `1.2 × 10<sup>−3</sup>`, `H<sub>2</sub>O`, `p < 0.05`, `n = 50`, `μm`, `±`, thin space between number and unit. Italicise statistical symbols and species names. Use KaTeX or MathML for equations.
 
 ---
 
-## D. Spacing & Layout
+## 4. Spacing and layout
 
-**Spacing scale (4px base):** `--space-1` 0.25rem, `-2` 0.5, `-3` 0.75, `-4` 1, `-6` 1.5, `-8` 2, `-12` 3, `-16` 4, `-24` 6 (rem). Use only these.
+**Spacing scale (rem):** 0.25, 0.5, 0.75, 1, 1.5, 2, 2.25, 3. Use only these.
+- Page container: `max-width: 62rem`, centred, padding `2.5rem 1.25rem 5rem`.
+- Section gap: 2.25rem above each section. Space after paragraph: 1em.
+- Radius: 0 everywhere. Shadows: none.
 
-**Widths:** prose `42rem`; wide (header, full-width figures) `64rem`; page container `72rem`; hanging-title left column `15rem`. Container side padding: 1rem (<640px), 1.5rem (≥640px).
+**Rules (the main structural device)**
+- Header top: 4px solid `--fg`.
+- Metadata row top: 1px solid `--fg`.
+- Each section top: 1px solid `--fg`, with 0.8rem padding below it.
+- Hairlines (table rows, figure borders, gridlines): 1px `--rule`.
 
-**Grid:** single column below 960px. At ≥960px, every `.ms-section` forms a strict two-column grid (`15rem` left column for `h2` + `minmax(0, 1fr)` right column for content, column gap `3rem`). No other grids except the metadata row and inline contents index (`auto-fit`).
+**Grid (desktop ≥ 900px)**
+- Each section is a two-column grid: `12rem` title column + `1fr` content column, column gap 2rem. The `h2` (with its number) sits in the left column; all other content sits in the right column.
+- Prose and lists: max 40rem. Figures and tables fill the whole right column.
+- Paired figures may sit side by side in a 2-column grid (gap 2rem) when each stays legible.
 
-**Sections:** each top-level section has a heavy top rule (`border-top: 2px solid var(--color-border-strong)`) and block padding `2rem`–`3rem` (<960px) / `3rem`–`4rem` (≥960px). Text children in the right column are capped at prose width (`42rem`); opt in to full right-column width with `.ms-wide`.
+**Mobile (< 900px):** single column; the section title sits above its content; metadata wraps in an auto-fit grid (`repeat(auto-fit, minmax(9rem, 1fr))`).
 
-**Radius:** `0px` everywhere. No shadows.
-
-**Breakpoints:** 640px, 960px, 1200px (min-width, mobile-first).
-
----
-
-## E. Component Specifications
-
-All classes are in `theme.css`, prefix `ms-`.
-
-**Navigation** (`.ms-nav`). Sticky, bg color, `2px solid var(--color-border-strong)` bottom border. Left: project name in bold sans (`.ms-nav-id`). Right: 3–6 links (`.ms-nav-links`), 13px muted, active link has `aria-current="page"` with a 2px accent underline. Always include a Repository link. Mobile: name on its own row, links on a second row, horizontally scrollable, no hamburger.
-
-**Project header** (`.ms-header`). In order: kind line (`.ms-kind`, mono, accent red, e.g. `computational model · agent-based simulation`), `h1`, lede (`.ms-lede`, one or two sentences), metadata row, tags, links, and optional numbered contents index (`.ms-toc`). The header answers "what is this?" in under five seconds.
-
-**Metadata row** (`.ms-meta`, a `<dl>`). Mono lowercase labels (`author`, `status`, `language`, `data`, `license`, `updated`), 13px values, `2px solid var(--color-border-strong)` top rule and `1px solid var(--color-border)` bottom rule. Four to six items. Omit unknown items; never write "N/A".
-
-**Tags** (`.ms-tag` in `.ms-tags`). Mono 12px, `1px solid var(--color-border-strong)` border, transparent background, `0px` radius. Non-interactive. Technologies, methods, domains only; max 6.
-
-**Section heading.** `h2` inside `.ms-section`, hanging in the `15rem` left column on desktop (≥960px), plain text, no icons, no eyebrow. Numbered prefixes (e.g., `1 Overview`) are allowed when matching a numbered contents index.
-
-**Code block** (`pre.ms-code > code`). Sunken background, `2px solid var(--color-border-strong)` top rule, `1px solid var(--color-border)` bottom rule, horizontal scroll, never wrap. Optional filename/language line above with `.ms-code-title`. No syntax-highlight rainbow: if highlighting is needed use text, muted for comments and accent for keywords only.
-
-**Table** (`.ms-table` inside `.ms-table-wrap`). No vertical lines, no zebra stripes. Header has `2px solid var(--color-border-strong)` top and bottom rules; rows have `1px solid var(--color-border)` rules. Numeric columns: class `num`, right-aligned, mono. Caption (`<caption>`, shown below) starts with "Table n." and states units.
-
-**Figure** (`figure.ms-figure`). Panel (`.ms-figure-body`, `2px solid var(--color-border-strong)` top rule, `1px solid var(--color-border)` bottom rule) plus `figcaption`: bold "Figure n." then one to three sentences stating what is shown, parameters, sample size, units. Images need meaningful `alt`.
-
-**Chart container.** A figure whose body holds an `<svg>`/`<canvas>`/library chart. Must be responsive (see F). Placeholder state: `.ms-placeholder` with text beginning `placeholder:`.
-
-**Callout** (`.ms-callout`). Default = key finding (`4px solid var(--color-accent)` left bar, soft red background). `.is-caution` = limitation/caveat (warning bar, sunken background). `.is-note` = neutral aside (strong border bar, sunken background). Title in bold, 1–3 sentences. Max one or two per page; never stack.
-
-**Citation / references.** In text, bracketed number `<sup class="ms-cite">[1]</sup>` linking to `#ref-1`. List in `ol.ms-refs`, with author, year, title, journal, DOI link. Unconfirmed references carry `<span class="ms-unverified">unverified</span>`.
-
-**Footer** (`.ms-footer`). `2px solid var(--color-border-strong)` top rule. Author and affiliation left, repository/licence link right. Optional "last updated" in mono. Nothing else.
-
-**Contents index** (`.ms-toc`). Placed at the bottom of `.ms-header`, mono label "contents", multi-column grid of anchor links to the page's numbered sections. Pure HTML, zero JS required.
+**Breakpoints:** 600px (stack palette rows, h1 shrink), 900px (two-column sections and paired figures).
 
 ---
 
-## F. Visualization Guidelines
+## 5. Components
 
-- **Text:** Helvetica Neue / Arial 12–13px, `--color-text-muted` for tick labels, `--color-text` for axis titles. Axis titles always include units, e.g. `Reaction time (ms)`.
-- **Axes:** 1px `--color-border-strong` baseline; no top/right frame. Start bar charts at zero. State log scales in the axis title.
-- **Gridlines:** horizontal only, 1px `--color-border`, no dashes unless showing a threshold.
-- **Data color:** `--data-1…5` in order; mark categories also by line style or marker shape. Show raw points or error bars (state what they are: SD, SEM, 95% CI) wherever sample size allows.
-- **Legends:** direct labels on lines when ≤4 series; otherwise a legend above the plot, left-aligned.
-- **Annotations:** a thin line plus short text, only for something the reader must notice.
-- **Captions:** every figure has one (see Figure component) including n, parameters and data source.
-- **Tables:** follow the Table component; align decimals; same precision per column.
-- **Responsive:** charts use `viewBox`/fluid width and keep aspect ratio ≥ 4:3 on mobile; reduce tick count and rotate nothing; if still unreadable, allow `overflow-x: auto` inside the figure body with a min width of 32rem. Never clip.
-- **Accessibility:** `role="img"` with `aria-label` summarising the finding, or a visible data table / text description beside the chart. Contrast ≥ 3:1 for graphical elements.
-- **No chart without real data.** If data is missing, use the placeholder.
+All components are plain HTML with the classes below.
 
----
+**Header** (`.head`): 4px top rule, then kind line (`Computational model · agent-based simulation`), h1, lede (1–2 sentences, ≤ 40rem). Answers "what is this?" in five seconds.
 
-## G. Page Architecture
+**Metadata row** (`dl.meta`): 3–6 items (Author, Status, Language, Data, Licence, Repository). Bold label above value. 1px black rule above. Omit unknown items; never write "N/A".
 
-Single page per repo by default (static HTML for GitHub Pages). Order and availability:
+**Section** (`section > h2 + content`): `h2` contains `<span class="n">n</span>` (the number, in `--acc`) then the title. Numbering is sequential across the page.
 
-1. **Project header** (required)
-2. Overview
-3. Research question / problem statement
-4. Methodology
-5. Data & inputs
-6. Results & findings
-7. Technical implementation
-8. Limitations
-9. Future work
-10. References & acknowledgements
+**Links:** `--acc`, underlined, no arrows. Hover: no colour change required; keep underline.
 
-All sections except the header are **optional**. Include one only when the repository holds real content for it. Never emit empty sections or "coming soon" headings. If a section is partially known, state what is known and mark gaps explicitly.
+**Table:** no vertical lines, no zebra. Header cell bottom border 1px black, bold; body rows 1px `--rule`. Caption below, starting `Table n.` in bold then description with units. Wrap in a horizontally scrollable container on mobile.
 
-**Navigation:** nav links mirror the primary sections (max 6; group the rest). Multi-page sites (e.g. a docs page) reuse the same nav and header pattern, with `aria-current="page"` on the active page.
+**Figure** (`figure.fig`): 1px `--rule` frame, 0.75rem padding, white background; caption below, `Figure n.` in bold, then one to three sentences with sample size, parameters, units and data source.
 
-**Hierarchy:** H1 once (project title) → `h2` per section (hanging in the left column) → `h3` for subtopics. Put the most important result near the top (in the overview or a key-finding callout), not buried in Results.
+**Code block:** `--tint` background, 1px `--rule` border, horizontal scroll, never wrap; Plex Mono 0.8rem. No syntax rainbow: comments `--mute`, keywords `--acc` at most.
+
+**Illustrative note** (`.illus`): used whenever data is invented or placeholder. 0.85rem `--mute`, 2px `--rule` left bar. Text begins "Illustrative content."
+
+**Callout (only if needed):** 3px left border in `--acc` (finding) or `--warn` (caution), no background fill, bold title line. Max one per page.
+
+**References:** numbered list, 0.9rem; author, year, title, journal, DOI. Anything not verified carries `(unverified)` in `--warn`. Never invent a reference.
+
+**Footer:** author, affiliation, repository link, optional "last updated". One line, 0.86rem `--mute`, 1px black rule above.
+
+**Navigation (multi-page sites):** a single text row at the top, 0.86rem, `--mute`; current page `--fg` with a 2px black underline. No hamburger, no icons.
 
 ---
 
-## H. Interaction & Animation
+## 6. Charts and visualisation
 
-- **Hover:** links get thicker underline and darker accent; nav links change from muted to text color. 120ms, `ease-out`. No lifts, scales or shadows.
-- **Focus:** `2px solid var(--color-focus)`, offset 2px, always visible, never removed.
-- **Active/current:** `aria-current` styling (accent underline). No pressed-state effects.
-- **Transitions:** color/border-color only, 120ms.
-- **Forbidden:** entrance or scroll animations, parallax, counters, typing effects, cursor effects, auto-playing media, smooth-scroll hijacking.
-- **Reduced motion:** `prefers-reduced-motion: reduce` disables all transitions (already in `theme.css`).
-- **Interactive figures** (sliders, toggles, simulation controls) are allowed when they show the science; animate only in response to user input and offer a pause control.
+**Container:** a figure as above. SVG (preferred) with `viewBox="0 0 640 300"` and `width: 100%`; scales fluidly. Include `role="img"` and an `aria-label` that states the finding (or a `<title>`).
 
----
+**Axes and grid**
+- Axis line: 1px `--fg` (x-axis baseline only; no frame, no top/right axes).
+- Gridlines: horizontal only, 1px `--rule`.
+- Tick labels: 12px `--mute`; y labels right-aligned 8px from the axis.
+- Axis titles: 12px `--mute`, include units: `Time to 50% alarmed (steps)`.
+- Start bar charts at zero; state log scales in the axis title.
 
-## I. Responsive Guidelines
+**Series**
+- Palette: §2.3 in order. Line width 2.25px. Bars: solid fill, no outline, 8px gap between bars in a group.
+- Differentiate lines also by dash: solid, `6 4`, `1.5 3.5`.
+- Label lines directly at their ends or mid-curve in the series colour, bold 12px. Use a small legend (square swatch + text, 0.82rem) for bar charts.
+- Error bars: 1px black, with caps; state SD / SEM / 95% CI in the caption. Show raw points where n allows.
 
-- **Desktop (≥960px):** two-column `.ms-section` grid (`15rem` hanging `h2` + `42rem` prose/content column). Metadata row on one line.
-- **Tablet (640–959px):** single column, `h2` stacks above section content, container padding `1.5rem`, metadata wraps cleanly.
-- **Mobile (<640px):** padding `1rem`, two-row nav, metadata one or two columns, `h1` scales via clamp, section padding `2rem`–`3rem`. Body text never below `16px`.
-- **Tables:** wrap in `.ms-table-wrap` (horizontal scroll). Keep the first column readable; do not hide columns. For narrow tables of ≤3 columns no scrolling is needed.
-- **Charts:** see F. **Code:** scrolls horizontally.
-- Touch targets ≥ 44px tall for nav and links in lists (nav links have 12–16px block padding).
-- Do not hide content on mobile that exists on desktop.
+**Heatmaps:** viridis (§2.4), cell values printed, colour bar at the right with min and max labelled, axis titles with units.
 
----
+**Responsive:** charts scale with width; keep text ≥ 11px effective. If a chart becomes illegible below 480px, allow horizontal scroll inside the figure frame (min width 32rem) rather than shrinking text.
 
-## J. Do's and Don'ts
+**Accessibility:** colour + shape/dash/label; contrast ≥ 3:1 for marks; provide a table or textual description for key charts.
 
-**Do**
-- Use tokens and `ms-` components exactly as defined.
-- Write plain, specific, sentence-case, flush-left copy in active voice.
-- State sample sizes, units, parameters, versions and data sources.
-- State limitations plainly, including "not validated" where true.
-- Link to the repository, paper, dataset and licence that actually exist.
-- Keep pages light: system-native Swiss fonts, zero external dependencies, zero JS required.
-
-**Don't**
-- Add rounded corners, cards, badges rows, hero banners, stat counters, testimonials, icon grids, gradients, shadows, blur.
-- Use ALL CAPS, eyebrow labels, justified text, centred titles, emoji, or a trailing arrow on links.
-- Invent findings, metrics, citations, authorship, awards or deployment status.
-- Add colors, fonts, radii or spacing outside the tokens.
-- Include a section just to fill the template.
+**Data honesty:** never invent data. Missing data → a framed placeholder reading `placeholder:` plus what belongs there.
 
 ---
 
-## K. Implementation Guidelines
+## 7. Page architecture
 
-**Architecture:** static HTML + `theme.css`, optionally split into partials by an SSG (Jekyll, Eleventy, Astro, plain includes). One component = one block of markup using `ms-*` classes. No CSS framework.
+Required: header. Optional sections, in this order, included only when real content exists: Overview, Research question, Methodology, Data and inputs, Results and findings, Technical information, Limitations, Future work, Colour/figure notes (if relevant), References and acknowledgements. Never create empty sections.
 
-**Files per repo site:** `index.html`, `theme.css` (copy unchanged), optional `tokens.json`, `assets/` (figures). Place in `docs/` or the root for GitHub Pages.
-
-**Token naming:** `--{category}-{name}[-{variant}]`, categories `color`, `text`, `space`, `width`, `font`, `data`, `radius`, `duration`. Components reference tokens only.
-
-**CSS conventions:** class prefix `ms-`; state modifiers `is-*`; layout helpers `has-*`; low-specificity single-class selectors; no `!important` except the reduced-motion rule.
-
-**Accessibility:** one `h1`; landmarks (`nav`, `main`, `footer`); skip link; `aria-label` on each `nav`; alt text; table `caption`/`th`; visible focus; language attribute; AA contrast; no information in hover only.
-
-**Performance:** zero JS by default; zero external font requests; images in WebP/PNG/SVG with `width`/`height`, `loading="lazy"` below the fold; charts as static SVG when possible.
+Put the most important result near the top (in the lede or Overview). Always state limitations plainly, including "not validated against experimental data" when true.
 
 ---
 
-## L. Project Adaptation Guidelines
+## 8. Interaction and motion
 
-**Fixed (never change):** tokens, fonts, nav pattern, header anatomy, hanging left-column section heading style, heavy top rules, component styling, footer, spacing scale, heading hierarchy.
-**Configurable:** which sections appear and their order (within the Section G order), nav link labels, tags, metadata items, figure/table content, one optional project accent used inside figures only, number of figures.
-
-| Type | Emphasis | Typical sections | Header kind line example |
-|---|---|---|---|
-| **Research** | Editorial reading, argument, evidence | Overview, Research question, Methodology, Results, Limitations, References | `research project · behavioural neuroscience` |
-| **Analytical** | Data first: charts, tables, datasets | Overview, Data & inputs, Methodology, Results (multiple figures, tables), Limitations | `analysis · ERA5-Land reanalysis` |
-| **Computational** | Code, architecture, algorithms | Overview, Problem, Methodology (model rules), Technical implementation (code, structure, usage), Results, Limitations | `computational model · agent-based simulation` |
-
-These are content variations only. A computational page may place Technical implementation earlier; a research page may add equations and a longer reference list. None changes visual styling.
+- Hover: links keep the underline; nav items go from `--mute` to `--fg`. 120ms colour change only.
+- Focus: `2px solid var(--acc)`, offset 2px, always visible.
+- No animation, parallax, scroll effects or auto-playing media. Respect `prefers-reduced-motion`.
+- Interactive controls (when they illuminate the science) use text buttons: 1px `--rule` border, 0 radius; selected state has a black border and bold text.
 
 ---
 
-## M. AI Implementation Instructions
+## 9. Implementation
 
-Follow in order:
+**Token block (copy as-is)**
+```css
+:root{
+  --bg:#FFFFFF; --fg:#000000; --mute:#555555; --rule:#CFCFCF; --tint:#F5F5F5;
+  --acc:#332288; --ok:#117733; --warn:#8A5A00; --err:#A32B2B;
+  --s1:#332288; --s2:#CC6677; --s3:#117733;   /* Tol muted, in order */
+  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --measure:40rem; --page:62rem;
+}
+```
+- Static HTML + one CSS file; no framework required. Class names are short and semantic (`.head`, `.meta`, `.n`, `.fig`, `.fb`, `.illus`).
+- Charts: inline SVG using the CSS variables (`stroke: var(--s1)`), so changing palette needs no chart code changes.
+- Accessibility: one h1, landmarks, alt/aria on charts, table captions, visible focus, `lang` attribute, AA contrast.
+- Performance: system fonts, no JS by default, optimised images with width/height.
+
+---
+
+## 10. Adapting to project types
+
+**Fixed:** tokens, fonts, rules, grid, header anatomy, section style, component styling, chart conventions.
+**Configurable:** which sections appear, nav labels, metadata items, accent (from §2.2), chart palette (from §2.3), number of figures.
+
+| Type | Emphasis | Typical sections |
+|---|---|---|
+| Research | Argument and evidence | Overview, Research question, Methodology, Results, Limitations, References |
+| Analytical | Charts, tables, datasets | Overview, Data and inputs, Methodology, Results (several figures), Limitations |
+| Computational | Code and architecture | Overview, Methodology, Technical information (code, structure, usage), Results, Limitations |
+
+These are content variations only, not visual themes.
+
+---
+
+## 11. Do and don't
+
+**Do:** keep the grid; hang section titles in the left column; use rules for structure; label axes with units; give every figure a caption; keep colour for data; state sample sizes and limitations; label illustrative content.
+**Don't:** add cards, shadows, rounded corners, gradients, icons, badges, dark sections, serif fonts, justified text, red accents, rainbow colour scales, or invented findings.
+
+---
+
+## 12. Instructions for AI tools
+
 1. Read this file completely before starting.
-2. Inspect the target repository (README, code, data, notebooks, figures, licence, commit history) and understand its real purpose.
-3. Identify the content type: research, analytical or computational.
-4. Copy `theme.css` unchanged and keep the visual identity.
-5. Select only sections for which the repository has real content.
-6. Use real project data, text, figures and links from the repository.
-7. Never fabricate findings, metrics, achievements, references, dates or collaborators. Mark unknowns as placeholders (`placeholder:` text) or omit them, and tell the user what is missing.
-8. Do not redesign the theme.
-9. Use only the tokens and components defined here.
-10. Make only necessary project-specific adaptations and list them in your final message.
-
-Before finishing, verify: one `h1`; no empty sections; every figure has a caption and alt/label; all links resolve; contrast and focus intact; mobile width 360px has no horizontal page scroll; limitations stated honestly; nothing decorative remains.
-
-Reference example: `index.html` (FearFlow). Match its markup patterns.
+2. Inspect the target repository (README, code, data, notebooks, figures, licence) and understand its real purpose.
+3. Identify the type: research, analytical or computational.
+4. Preserve the visual identity; do not redesign the theme.
+5. Use only the tokens, components and chart conventions defined here.
+6. Include only sections for which real content exists.
+7. Use real project data. Never fabricate findings, metrics, references, dates or authorship. Mark placeholders and illustrative content explicitly.
+8. Pick the accent (§2.2) and chart palette (§2.3) once per site and use them consistently.
+9. Make only necessary project-specific adaptations and list them in your final message.
+10. Before finishing, check: one h1; no empty sections; every figure captioned with units and n; colour never the only cue; no horizontal page scroll at 360px; links resolve; no dark or decorative elements.
