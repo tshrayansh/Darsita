@@ -76,7 +76,7 @@ Series CSS variables used by the reference page: `--s1`, `--s2`, `--s3` = first 
 ## 3. Typography
 
 **Families**
-- Text and headings: `"Helvetica Neue", Helvetica, Arial, sans-serif` (system fonts, no web-font download).
+- Text and headings: `"Helvetica Neue", Helvetica, Arial, "Liberation Sans", "Noto Sans", system-ui, sans-serif` (system fonts, no web-font download).
 - Code and technical identifiers: `"IBM Plex Mono", ui-monospace, Menlo, monospace`. Loading IBM Plex Mono (400) is optional; the fallback is acceptable.
 - No serif in this theme.
 
@@ -211,7 +211,7 @@ Put the most important result near the top (in the lede or Overview). Always sta
   --bg:#FFFFFF; --fg:#000000; --mute:#555555; --rule:#CFCFCF; --tint:#F5F5F5;
   --acc:#332288; --ok:#117733; --warn:#8A5A00; --err:#A32B2B;
   --s1:#332288; --s2:#CC6677; --s3:#117733;   /* Tol muted, in order */
-  --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans","Noto Sans",system-ui,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --measure:none; --page:100%; --title-col:clamp(11rem,18vw,18rem);
 }
