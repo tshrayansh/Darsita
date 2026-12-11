@@ -1,6 +1,6 @@
 # DESIGN_SYSTEM.md — Swiss Scientific 
 
-Standalone design contract for every scientific, analytical and computational GitHub repository website by Shrayansh Tiwari. Read all of it before building. It describes the design as implemented in `design-03-colour.html` (the reference page); where this file and that page disagree, fix the page.
+Standalone design contract for every scientific, analytical and computational GitHub repository website by Shrayansh Tiwari. Read all of it before building. It describes the design as implemented in `theme.css` and `index.html` (the reference page); where this file and those files disagree, fix them.
 
 Principle: **One design language. Different research. Consistent clarity.**
 
