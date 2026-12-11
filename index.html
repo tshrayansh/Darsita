@@ -3,102 +3,247 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FearFlow: alarm contagion in a zebrafish shoal</title>
-<meta name="description" content="A two-dimensional agent-based model in which alarm-related information spreads through a shoaling group by chemical and by visual or social cues.">
+<title>Swiss Scientific (Design 03) — Shared Repository Website Theme</title>
+<meta name="description" content="A strict-grid, typography-led light theme for scientific, analytical and computational GitHub repositories.">
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="page">
+  <nav class="nav" aria-label="Site">
+    <a href="index.html" aria-current="page">Showcase</a>
+    <a href="example.html">Example (FearFlow)</a>
+    <a href="https://github.com/tshrayansh/Design-Ideation/blob/main/DESIGN_SYSTEM.md">DESIGN_SYSTEM.md</a>
+    <a href="https://github.com/tshrayansh/Design-Ideation">Repository</a>
+  </nav>
+
   <main id="main">
     <header class="head">
-      <p class="kind">Computational model · agent-based simulation</p>
-      <h1>FearFlow: how alarm responses may spread through a zebrafish shoal</h1>
-      <p class="lede">A two-dimensional agent-based model in which alarm-related information spreads through a shoaling group by chemical and by visual or social cues.</p>
+      <p class="kind">Design system · Design 03 (Swiss Scientific)</p>
+      <h1>Swiss Scientific: shared design system for research repositories</h1>
+      <p class="lede">A strict-grid, typography-led light theme with hanging section titles, hairline and heavy rules, system fonts, and colour-blind-safe data palettes. Built for static GitHub Pages sites.</p>
       <dl class="meta">
         <div><dt>Author</dt><dd>Shrayansh Tiwari</dd></div>
-        <div><dt>Status</dt><dd>Public repository, in development</dd></div>
-        <div><dt>Language</dt><dd>Python</dd></div>
-        <div><dt>Model type</dt><dd>Couzin-style interaction rules</dd></div>
-        <div><dt>Repository</dt><dd><a href="https://github.com/tshrayansh/FearFlow">github.com/tshrayansh/FearFlow</a></dd></div>
+        <div><dt>Mode</dt><dd>Light theme only</dd></div>
+        <div><dt>Sans font</dt><dd>Helvetica Neue / Liberation Sans</dd></div>
+        <div><dt>Mono font</dt><dd>IBM Plex Mono / ui-monospace</dd></div>
+        <div><dt>Core files</dt><dd><a href="DESIGN_SYSTEM.md">DESIGN_SYSTEM.md</a> · <a href="theme.css">theme.css</a> · <a href="tokens.json">tokens.json</a></dd></div>
+        <div><dt>Repository</dt><dd><a href="https://github.com/tshrayansh/Design-Ideation">github.com/tshrayansh/Design-Ideation</a></dd></div>
       </dl>
     </header>
 
-    <section id="overview">
-      <h2><span class="n">1</span>Overview</h2>
-      <p>Zebrafish shoals respond to threat as a group. FearFlow asks how an alarm that begins with one individual can reach the rest of the shoal, and how the route it takes depends on the cue involved.</p>
-      <p>The simulation places agents in a two-dimensional arena where they follow social interaction rules. Alarm-related responses are then introduced under different cue conditions, so the spread through the group can be compared across scenarios.</p>
+    <section id="usage">
+      <h2><span class="n">1</span>How to use this theme</h2>
+      <p>Every repository site uses the same layout contract and stylesheet so content—not decoration—carries the work. Copy the files into your repository’s <code>docs/</code> folder (or root) and enable GitHub Pages.</p>
+      <h3>Using with an AI coding assistant</h3>
+      <p>Copy <a href="DESIGN_SYSTEM.md"><code>DESIGN_SYSTEM.md</code></a> and <a href="theme.css"><code>theme.css</code></a> into your project, then use this prompt:</p>
+<pre><code>Read DESIGN_SYSTEM.md completely. Inspect this repository (README, code, data, figures, licence) and build its static website in docs/ using theme.css unchanged. Use only real repository content and label any placeholders explicitly.</code></pre>
+      <h3>Manual setup (copy-paste starter)</h3>
+      <ol>
+        <li>Download or copy <a href="theme.css"><code>theme.css</code></a> (and optionally <a href="tokens.json"><code>tokens.json</code></a>) into your repository’s <code>docs/</code> directory.</li>
+        <li>Start from <a href="example.html"><code>example.html</code></a> as your <code>docs/index.html</code> template, keeping only sections for which your repository has real content.</li>
+        <li>Link <code>&lt;link rel="stylesheet" href="theme.css"&gt;</code> in your HTML head—no build step, CSS framework, or JavaScript is required.</li>
+        <li>In GitHub <b>Settings → Pages</b>, select <b>Deploy from a branch</b> → <code>main</code> → <code>/docs</code> (or <code>/ (root)</code>).</li>
+      </ol>
+      <h3>Minimal token block (CSS)</h3>
+      <p>If you only want to override the accent or palette in a custom stylesheet, copy the <code>:root</code> block from <code>theme.css</code>:</p>
+<pre><code>:root{
+  --bg:#FFFFFF; --fg:#000000; --mute:#555555; --rule:#CFCFCF; --tint:#F5F5F5;
+  --acc:#332288; --ok:#117733; --warn:#8A5A00; --err:#A32B2B;
+  --s1:#332288; --s2:#CC6677; --s3:#117733;   /* Tol muted, in order */
+  --font-sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans","Noto Sans",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --measure:none; --page:100%; --title-col:clamp(11rem,18vw,18rem);
+}</code></pre>
     </section>
 
-    <section id="question">
-      <h2><span class="n">2</span>Research question</h2>
-      <p>How do group spacing, movement and polarisation change when alarm information spreads through chemical cues compared with visual or social cues?</p>
-    </section>
-
-    <section id="methodology">
-      <h2><span class="n">3</span>Methodology</h2>
-      <p>Each agent updates its heading from neighbours inside zones of repulsion, alignment and attraction, following the family of models introduced by Couzin and colleagues<sup><a href="#ref-1">[1]</a></sup>. An alarmed agent changes its own behaviour and passes the alarm on through one of two cue scenarios.</p>
-      <p>In the chemical scenario, alarm substance released by an alarmed agent persists in the environment and alarms agents that encounter it<sup><a href="#ref-2">[2]</a></sup>. In the visual or social scenario, an agent becomes alarmed after observing the altered movement of neighbours. Each scenario is run repeatedly from random starting positions and compared on the same outcome measures.</p>
-    </section>
-
-    <section id="data">
-      <h2><span class="n">4</span>Data and inputs</h2>
-      <p>The model takes no empirical dataset. Inputs are simulation parameters: group size, zone radii, speed, turning rate, cue persistence and alarm response strength. Outputs are time series of agent positions, headings and alarm states, from which spacing, polarisation and the fraction of alarmed agents are computed.</p>
-    </section>
-
-    <section id="results">
-      <h2><span class="n">5</span>Results and findings</h2>
-      <p class="illus">Illustrative content. The figure placeholder and summary table below demonstrate layout and are not simulation output or research findings.</p>
-      <figure class="fig">
-        <div class="placeholder" role="img" aria-label="Placeholder for simulation output">placeholder: replace with a simulation frame or a measured plot of fraction of agents alarmed over time (n = 50 runs per scenario).</div>
-        <figcaption><b>Figure 1.</b> Fraction of agents alarmed over time under two cue scenarios (placeholder; state parameters and number of runs when replaced with real output).</figcaption>
-      </figure>
+    <section id="palettes">
+      <h2><span class="n">2</span>Colour and palettes</h2>
+      <p>The interface is strictly black (<code>#000000</code>), white (<code>#FFFFFF</code>), and neutral grey (<code>#555555</code>, <code>#CFCFCF</code>, <code>#F5F5F5</code>). Colour is reserved for small UI accents and meaningful data.</p>
+      <h3>Configurable UI accents (pick one per site)</h3>
+      <p>Use the accent only for links, section numbers, focus rings, and active navigation—never for large fills, buttons, or headings, and never red as an accent.</p>
       <div class="table-wrap">
         <table>
-          <caption><b>Table 1.</b> Summary measures per scenario (illustrative layout; values in steps and dimensionless polarisation).</caption>
+          <caption><b>Table 1.</b> Permitted single-project accents and their contrast ratios on white (<code>#FFFFFF</code>).</caption>
           <thead>
-            <tr><th>Scenario</th><th class="num">Runs</th><th class="num">Time to 50% alarmed (steps)</th><th class="num">Mean final polarisation</th></tr>
+            <tr><th>Accent</th><th>Swatch</th><th>Hex</th><th class="num">Contrast on #FFFFFF</th><th>Notes</th></tr>
           </thead>
           <tbody>
-            <tr><td>Chemical cue</td><td class="num">50</td><td class="num">148</td><td class="num">0.61</td></tr>
-            <tr><td>Visual / social</td><td class="num">50</td><td class="num">92</td><td class="num">0.54</td></tr>
+            <tr><td>Indigo (default)</td><td><span style="display:inline-block;width:.9em;height:.9em;background:#332288;vertical-align:middle"></span></td><td><code>#332288</code></td><td class="num">12.17:1</td><td>Matches first colour of Tol muted</td></tr>
+            <tr><td>Petrol</td><td><span style="display:inline-block;width:.9em;height:.9em;background:#0B5563;vertical-align:middle"></span></td><td><code>#0B5563</code></td><td class="num">8.42:1</td><td>Cool teal alternative</td></tr>
+            <tr><td>Forest</td><td><span style="display:inline-block;width:.9em;height:.9em;background:#1F5A3C;vertical-align:middle"></span></td><td><code>#1F5A3C</code></td><td class="num">8.12:1</td><td>Ecological / biological projects</td></tr>
+            <tr><td>Umber</td><td><span style="display:inline-block;width:.9em;height:.9em;background:#7A4B1E;vertical-align:middle"></span></td><td><code>#7A4B1E</code></td><td class="num">7.36:1</td><td>Earth / historical datasets</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Colour-blind-safe data palettes (choose one per site)</h3>
+      <p>Schemes from Paul Tol and Okabe–Ito. Apply colours in order (<code>--s1</code>, <code>--s2</code>, <code>--s3</code>) and always pair colour with line style, marker shape, or direct labels. Avoid yellows (<code>#F0E442</code>, <code>#CCBB44</code>, <code>#DDCC77</code>) for thin lines or text on white.</p>
+      <div class="table-wrap">
+        <table>
+          <caption><b>Table 2.</b> Categorical and sequential data palettes defined in <code>tokens.json</code>.</caption>
+          <thead>
+            <tr><th>Palette</th><th>Swatches</th><th>Hex values (in order)</th><th>Recommended use</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Tol muted</b> (default)</td>
+              <td>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#332288"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#CC6677"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#117733"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#88CCEE"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#DDCC77"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#AA4499"></span>
+              </td>
+              <td><code>#332288</code> <code>#CC6677</code> <code>#117733</code> <code>#88CCEE</code> <code>#DDCC77</code> <code>#AA4499</code> <code>#44AA99</code> <code>#882255</code> <code>#999933</code></td>
+              <td>General categories; best on white</td>
+            </tr>
+            <tr>
+              <td><b>Tol bright</b></td>
+              <td>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#4477AA"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#EE6677"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#228833"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#CCBB44"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#66CCEE"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#AA3377"></span>
+              </td>
+              <td><code>#4477AA</code> <code>#EE6677</code> <code>#228833</code> <code>#CCBB44</code> <code>#66CCEE</code> <code>#AA3377</code> <code>#BBBBBB</code></td>
+              <td>Thin lines needing higher contrast</td>
+            </tr>
+            <tr>
+              <td><b>Okabe–Ito</b></td>
+              <td>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#0072B2"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#D55E00"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#009E73"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#E69F00"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#56B4E9"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#CC79A7"></span>
+              </td>
+              <td><code>#0072B2</code> <code>#D55E00</code> <code>#009E73</code> <code>#E69F00</code> <code>#56B4E9</code> <code>#CC79A7</code> <code>#F0E442</code></td>
+              <td>Journal-conventional alternative</td>
+            </tr>
+            <tr>
+              <td><b>Viridis</b> (sequential)</td>
+              <td>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#440154"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#3B528B"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#21908C"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#5DC863"></span>
+                <span style="display:inline-block;width:.85em;height:.85em;background:#FDE725"></span>
+              </td>
+              <td><code>#440154</code> <code>#3B528B</code> <code>#21908C</code> <code>#5DC863</code> <code>#FDE725</code></td>
+              <td>Heatmaps, density, continuous magnitude</td>
+            </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section id="implementation">
-      <h2><span class="n">6</span>Technical information</h2>
-      <p>The model is written in Python. Agents hold a position, heading and alarm state, and every agent is updated once per time step.</p>
-<pre><code>for each time step:
-    for each agent:
-        neighbours = agents within interaction zones
-        heading = combine(repulsion, alignment, attraction)
-        if alarmed: heading = alarm_response(heading)
-    update positions and alarm states</code></pre>
+    <section id="typography">
+      <h2><span class="n">3</span>Typography and fonts</h2>
+      <p>The theme uses system-native grotesque sans-serifs with zero external font downloads so pages render offline and load immediately.</p>
+      <ul>
+        <li><b>Text &amp; headings (<code>--font-sans</code>):</b> <code>"Helvetica Neue", Helvetica, Arial, "Liberation Sans", "Noto Sans", system-ui, sans-serif</code>. macOS uses Helvetica Neue, Windows uses Arial, and Ubuntu/Linux falls back cleanly to Liberation Sans or Noto Sans instead of Nimbus Sans.</li>
+        <li><b>Ligatures disabled:</b> <code>font-variant-ligatures: none</code> prevents <code>fi</code>/<code>fl</code> ligature rendering on Linux and macOS from merging the dot of lowercase <code>i</code> into <code>f</code>.</li>
+        <li><b>Code &amp; numbers (<code>--font-mono</code>):</b> <code>"IBM Plex Mono", ui-monospace, Menlo, monospace</code>. Numeric table columns use <code>font-variant-numeric: tabular-nums</code> and right-alignment via <code>.num</code>.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <caption><b>Table 3.</b> Type scale and colour roles defined in <code>DESIGN_SYSTEM.md</code>.</caption>
+          <thead>
+            <tr><th>Role</th><th>Size</th><th class="num">Weight</th><th class="num">Line height</th><th>Colour token</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Page title (<code>h1</code>)</td><td>2.1rem (1.75rem mobile)</td><td class="num">700</td><td class="num">1.15</td><td><code>--fg</code></td></tr>
+            <tr><td>Lede (<code>.lede</code>)</td><td>1.12rem</td><td class="num">400</td><td class="num">1.55</td><td><code>--mute</code></td></tr>
+            <tr><td>Section title (<code>h2</code>)</td><td>0.95rem</td><td class="num">700</td><td class="num">1.30</td><td><code>--fg</code> (number in <code>--acc</code>)</td></tr>
+            <tr><td>Body text</td><td>1rem</td><td class="num">400</td><td class="num">1.55</td><td><code>--fg</code></td></tr>
+            <tr><td>Captions &amp; notes</td><td>0.86rem</td><td class="num">400</td><td class="num">1.50</td><td><code>--mute</code></td></tr>
+            <tr><td>Code (<code>pre</code>, <code>code</code>)</td><td>0.8rem</td><td class="num">400</td><td class="num">1.55</td><td><code>--fg</code> on <code>--tint</code></td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <section id="limitations">
-      <h2><span class="n">7</span>Limitations</h2>
+    <section id="components">
+      <h2><span class="n">4</span>Component and chart specimen</h2>
+      <p class="illus">Illustrative content. The SVG chart below uses invented curves to demonstrate Swiss Scientific chart rules (<code>--s1</code>, <code>--s2</code>, <code>--s3</code>, 1px axes, horizontal gridlines, direct labels).</p>
+
+      <figure class="fig">
+        <svg viewBox="0 0 640 300" role="img" aria-label="Illustrative line chart showing three series over 200 time steps using Tol muted colours and distinct dash patterns">
+          <!-- horizontal gridlines -->
+          <line x1="56" y1="240" x2="616" y2="240" stroke="#000000" stroke-width="1"/>
+          <line x1="56" y1="185" x2="616" y2="185" stroke="#CFCFCF" stroke-width="1"/>
+          <line x1="56" y1="130" x2="616" y2="130" stroke="#CFCFCF" stroke-width="1"/>
+          <line x1="56" y1="75" x2="616" y2="75" stroke="#CFCFCF" stroke-width="1"/>
+          <line x1="56" y1="20" x2="616" y2="20" stroke="#CFCFCF" stroke-width="1"/>
+          <!-- y tick labels -->
+          <g fill="#555555" font-size="12" text-anchor="end">
+            <text x="48" y="244">0.0</text>
+            <text x="48" y="189">0.25</text>
+            <text x="48" y="134">0.50</text>
+            <text x="48" y="79">0.75</text>
+            <text x="48" y="24">1.00</text>
+          </g>
+          <!-- x tick labels -->
+          <g fill="#555555" font-size="12" text-anchor="middle">
+            <text x="56" y="260">0</text>
+            <text x="196" y="260">50</text>
+            <text x="336" y="260">100</text>
+            <text x="476" y="260">150</text>
+            <text x="616" y="260">200</text>
+          </g>
+          <text x="336" y="286" fill="#555555" font-size="12" text-anchor="middle">Time step (illustrative)</text>
+          <!-- series 1: solid -->
+          <polyline fill="none" stroke="var(--s1)" stroke-width="2.25" points="56,238 140,224 224,190 308,136 392,84 476,52 560,36 616,32"/>
+          <text x="546" y="26" fill="var(--s1)" font-size="12" font-weight="700">Series 1 (--s1)</text>
+          <!-- series 2: dashed 6 4 -->
+          <polyline fill="none" stroke="var(--s2)" stroke-width="2.25" stroke-dasharray="6 4" points="56,238 140,188 224,132 308,108 392,102 476,100 560,99 616,99"/>
+          <text x="546" y="92" fill="var(--s2)" font-size="12" font-weight="700">Series 2 (--s2)</text>
+          <!-- series 3: dotted 1.5 3.5 -->
+          <polyline fill="none" stroke="var(--s3)" stroke-width="2.25" stroke-dasharray="1.5 3.5" points="56,238 140,232 224,220 308,200 392,176 476,158 560,148 616,144"/>
+          <text x="546" y="138" fill="var(--s3)" font-size="12" font-weight="700">Series 3 (--s3)</text>
+        </svg>
+        <figcaption><b>Figure 1.</b> Example inline SVG chart using <code>--s1</code>, <code>--s2</code>, and <code>--s3</code> (Tol muted) paired with solid, dashed (<code>6 4</code>), and dotted (<code>1.5 3.5</code>) strokes. Illustrative data only.</figcaption>
+      </figure>
+
+      <div class="fb">
+        <figure class="fig">
+          <div class="placeholder" role="img" aria-label="Left paired figure placeholder">placeholder: left panel of a paired <code>.fb</code> figure grid (2 columns at ≥900px)</div>
+          <figcaption><b>Figure 2a.</b> Left panel in a <code>.fb</code> two-column figure container.</figcaption>
+        </figure>
+        <figure class="fig">
+          <div class="placeholder" role="img" aria-label="Right paired figure placeholder">placeholder: right panel of a paired <code>.fb</code> figure grid (stacks on mobile)</div>
+          <figcaption><b>Figure 2b.</b> Right panel in a <code>.fb</code> two-column figure container.</figcaption>
+        </figure>
+      </div>
+
+      <div class="callout">
+        <p class="callout-title">Key finding callout (<code>.callout</code>)</p>
+        <p>Uses a 3px left border in <code>--acc</code> with no background fill. Maximum one callout per page.</p>
+      </div>
+
       <div class="callout is-caution">
-        <p class="callout-title">Conceptual model</p>
-        <p>FearFlow is a conceptual model and has not been validated against experimental zebrafish data. Its outputs show what the model rules produce, not what real shoals do. Results depend on parameter choices that have not yet been tied to measurements.</p>
+        <p class="callout-title">Caution callout (<code>.callout.is-caution</code>)</p>
+        <p>Uses a 3px left border in <code>--warn</code> for limitations, unvalidated models, or scope caveats.</p>
       </div>
     </section>
 
     <section id="references">
-      <h2><span class="n">8</span>References</h2>
+      <h2><span class="n">5</span>References</h2>
       <ol class="refs">
-        <li id="ref-1">Couzin ID, Krause J, James R, Ruxton GD, Franks NR (2002). Collective memory and spatial sorting in animal groups. <i>Journal of Theoretical Biology</i> 218(1):1–11. doi:10.1006/jtbi.2002.3065 <span class="unverified">(unverified)</span></li>
-        <li id="ref-2">Speedie N, Gerlai R (2008). Alarm substance induces behavioral responses in zebrafish (<i>Danio rerio</i>). <i>Behavioural Brain Research</i> 188(1):168–177. doi:10.1016/j.bbr.2007.10.031 <span class="unverified">(unverified)</span></li>
+        <li id="ref-1">Tol P (2021). Colour Schemes. SRON/EPS/TN/09-002. <span class="unverified">(unverified)</span></li>
+        <li id="ref-2">Okabe M, Ito K (2008). Color Universal Design (CUD): How to make figures and presentations that are friendly to Colorblind people. <span class="unverified">(unverified)</span></li>
       </ol>
     </section>
   </main>
 
   <footer>
     <p>Shrayansh Tiwari · IISER Thiruvananthapuram</p>
-    <p><a href="https://github.com/tshrayansh/FearFlow">Source on GitHub</a></p>
+    <p><a href="https://github.com/tshrayansh/Design-Ideation">Source on GitHub</a></p>
   </footer>
 </div>
 </body>
