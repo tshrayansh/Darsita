@@ -1,4 +1,4 @@
-# Swiss Scientific theme (Design 03)
+# Swiss Scientific theme 
 
 Shared website theme for scientific, analytical and computational GitHub repositories.
 
