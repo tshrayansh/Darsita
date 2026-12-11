@@ -5,7 +5,6 @@ Strict-grid, typography-led light theme: flush-left ragged text, hanging left-co
 
 - **Live showcase & copy-paste kit:** https://tshrayansh.github.io/Design-Ideation/
 
-
 ---
 
 ## Files
@@ -16,7 +15,6 @@ Strict-grid, typography-led light theme: flush-left ragged text, hanging left-co
 | `theme.css` | All tokens and components (`.head`, `.meta`, `.n`, `.fig`, `.fb`, `.illus`, `.callout`, `.refs`, `.nav`). Copy unchanged into each repo site. |
 | `tokens.json` | Interface tokens, accents, data palettes, typography, spacing, and layout in JSON. |
 | `index.html` | Live showcase of the design system, palettes, typography, and copy-paste instructions. |
-| `example.html` | Full dummy repository page (FearFlow) demonstrating an end-to-end project site. |
 
 ---
 
@@ -30,7 +28,7 @@ Strict-grid, typography-led light theme: flush-left ragged text, hanging left-co
 
 ### Option 2: Manual copy-paste
 1. Copy `theme.css` into your repository's `docs/` folder (or root).
-2. Copy `example.html` as `docs/index.html` and replace the header, metadata, sections, figures, tables, and references with your project's real content.
+2. Use `index.html` as a structural reference for `docs/index.html` and replace the header, metadata, sections, figures, tables, and references with your project's real content.
 3. Keep `<link rel="stylesheet" href="theme.css">` in `<head>`. No build step, CSS framework, or JavaScript is required.
 4. Enable GitHub Pages in **Settings → Pages** and add the live Pages URL to your repo's `README.md` and **About → Website** field.
 
