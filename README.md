@@ -3,7 +3,7 @@
 Shared website theme and design system for scientific, analytical, and computational GitHub repositories.  
 Strict-grid, typography-led light theme: flush-left ragged text, hanging left-column section titles, hairline and heavy rules, system fonts, and colour-blind-safe data palettes.
 
-- **Live showcase & copy-paste kit:** https://tshrayansh.github.io/Design-Ideation/
+- **Live showcase & copy-paste kit:** https://tshrayansh.github.io/Darsita/
 
 ---
 
