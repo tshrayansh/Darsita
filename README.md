@@ -1,4 +1,4 @@
-# Swiss Scientific theme (Design 03)
+# Swiss Scientific theme
 
 Shared website theme for scientific, analytical, and computational GitHub repositories.  
 Strict-grid, typography-led light theme: flush-left ragged text, hanging left-column section titles, hairline and heavy rules, system fonts, and colour-blind-safe data palettes.
