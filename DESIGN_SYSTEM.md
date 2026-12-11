@@ -96,7 +96,7 @@ Series CSS variables used by the reference page: `--s1`, `--s2`, `--s3` = first 
 
 Rules
 - Text is **flush left, ragged right**. Never justify. Never centre body text.
-- Prose measure ≤ 40rem. Headings are sentence case.
+- Prose measure ≤ 46rem. Headings are sentence case.
 - Only h1 and h2 are used in the baseline; add an h3 at 1rem/700 only when needed.
 - Section titles are small and bold (0.95rem) on purpose; hierarchy comes from position and rules, not size.
 - Table figures use `font-variant-numeric: tabular-nums`; numeric columns right-aligned.
@@ -107,7 +107,7 @@ Rules
 ## 4. Spacing and layout
 
 **Spacing scale (rem):** 0.25, 0.5, 0.75, 1, 1.5, 2, 2.25, 3. Use only these.
-- Page container: `max-width: 62rem`, centred, padding `2.5rem 1.25rem 5rem`.
+- Page container: `max-width: 96rem` (full-width fluid up to ultrawide ceiling), centred, padding `2.5rem clamp(1.25rem, 4vw, 4rem) 5rem`.
 - Section gap: 2.25rem above each section. Space after paragraph: 1em.
 - Radius: 0 everywhere. Shadows: none.
 
@@ -118,8 +118,9 @@ Rules
 - Hairlines (table rows, figure borders, gridlines): 1px `--rule`.
 
 **Grid (desktop ≥ 900px)**
-- Each section is a two-column grid: `12rem` title column + `1fr` content column, column gap 2rem. The `h2` (with its number) sits in the left column; all other content sits in the right column.
-- Prose and lists: max 40rem. Figures and tables fill the whole right column.
+- Each section is a two-column grid: `13rem` title column + `1fr` content column, column gap `2.5rem`. The `h2` (with its number) sits in the left column; all other content sits in the right column.
+- Prose and lists: max `46rem` (`--measure`). Figures, paired figures, tables, and code blocks fill the whole right column.
+- Header (`.head`) and `footer` span the full page container width, with `h1` and `.lede` constrained for readability and `dl.meta` spanning the full header width.
 - Paired figures may sit side by side in a 2-column grid (gap 2rem) when each stays legible.
 
 **Mobile (< 900px):** single column; the section title sits above its content; metadata wraps in an auto-fit grid (`repeat(auto-fit, minmax(9rem, 1fr))`).
@@ -132,7 +133,7 @@ Rules
 
 All components are plain HTML with the classes below.
 
-**Header** (`.head`): 4px top rule, then kind line (`Computational model · agent-based simulation`), h1, lede (1–2 sentences, ≤ 40rem). Answers "what is this?" in five seconds.
+**Header** (`.head`): 4px top rule, then kind line (`Computational model · agent-based simulation`), h1, lede (1–2 sentences, ≤ 46rem). Answers "what is this?" in five seconds.
 
 **Metadata row** (`dl.meta`): 3–6 items (Author, Status, Language, Data, Licence, Repository). Bold label above value. 1px black rule above. Omit unknown items; never write "N/A".
 
@@ -212,7 +213,7 @@ Put the most important result near the top (in the lede or Overview). Always sta
   --s1:#332288; --s2:#CC6677; --s3:#117733;   /* Tol muted, in order */
   --font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --measure:40rem; --page:62rem;
+  --measure:46rem; --page:96rem; --title-col:13rem;
 }
 ```
 - Static HTML + one CSS file; no framework required. Class names are short and semantic (`.head`, `.meta`, `.n`, `.fig`, `.fb`, `.illus`).
