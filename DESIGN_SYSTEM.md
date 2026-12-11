@@ -1,4 +1,4 @@
-# DESIGN_SYSTEM.md — Swiss Scientific (Design 03)
+# DESIGN_SYSTEM.md — Swiss Scientific 
 
 Standalone design contract for every scientific, analytical and computational GitHub repository website by Shrayansh Tiwari. Read all of it before building. It describes the design as implemented in `design-03-colour.html` (the reference page); where this file and that page disagree, fix the page.
 
