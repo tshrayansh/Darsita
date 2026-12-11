@@ -1,4 +1,4 @@
-# Darśita
+# Darsita
 
 Shared website theme and design system for scientific, analytical, and computational GitHub repositories.  
 Strict-grid, typography-led light theme: flush-left ragged text, hanging left-column section titles, hairline and heavy rules, system fonts, and colour-blind-safe data palettes.
@@ -11,7 +11,7 @@ Strict-grid, typography-led light theme: flush-left ragged text, hanging left-co
 
 | File | Purpose |
 |---|---|
-| `Darśita.md` | Complete design contract. Give this file to an AI alongside any repository. |
+| `Darsita.md` | Complete design contract. Give this file to an AI alongside any repository. |
 | `theme.css` | All tokens and components (`.head`, `.meta`, `.n`, `.fig`, `.fb`, `.illus`, `.callout`, `.refs`, `.nav`). Copy unchanged into each repo site. |
 | `tokens.json` | Interface tokens, accents, data palettes, typography, spacing, and layout in JSON. |
 | `index.html` | Live showcase of the design system, palettes, typography, and copy-paste instructions. |
@@ -21,9 +21,9 @@ Strict-grid, typography-led light theme: flush-left ragged text, hanging left-co
 ## How to use this repo for your own project
 
 ### Option 1: With an AI coding assistant
-1. Copy `Darśita.md` and `theme.css` into your repository (e.g., inside `docs/`).
+1. Copy `Darsita.md` and `theme.css` into your repository (e.g., inside `docs/`).
 2. Prompt your AI:
-   > `Read Darśita.md completely. Inspect this repository (README, code, data, figures, licence) and build its static website in docs/ using theme.css unchanged. Use only real repository content and label any placeholders explicitly.`
+   > `Read Darsita.md completely. Inspect this repository (README, code, data, figures, licence) and build its static website in docs/ using theme.css unchanged. Use only real repository content and label any placeholders explicitly.`
 3. Review the generated `docs/index.html`, then enable GitHub Pages in **Settings → Pages** (**Deploy from a branch** → `main` → `/docs`).
 
 ### Option 2: Manual copy-paste

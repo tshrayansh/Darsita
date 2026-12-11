@@ -1,4 +1,4 @@
-# Darśita.md — Darśita
+# Darsita.md — Darsita
 
 Standalone design contract for every scientific, analytical and computational GitHub repository website by Shrayansh Tiwari. Read all of it before building. It describes the design as implemented in `theme.css` and `index.html` (the reference page); where this file and those files disagree, fix them.
 
@@ -8,7 +8,7 @@ Principle: **One design language. Different research. Consistent clarity.**
 
 ## 1. Identity
 
-**Name:** Darśita (Swiss Scientific). A strict-grid, typography-led light theme: flush-left ragged text, hanging section titles, hairline and heavy rules, almost no colour in the interface, and colour reserved for data.
+**Name:** Darsita (Swiss Scientific). A strict-grid, typography-led light theme: flush-left ragged text, hanging section titles, hairline and heavy rules, almost no colour in the interface, and colour reserved for data.
 
 **Communicates:** precision, credibility, restraint. It should look like a carefully set scientific publication, not a website template.
 
